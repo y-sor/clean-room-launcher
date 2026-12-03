@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/scorecard.yml'
   schedule:
     - cron: "37 4 * * 1"
 
@@ -15,6 +20,7 @@ concurrency:
 
 jobs:
   analysis:
+    if: github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     name: Scorecard audit
     runs-on: ubuntu-latest
     timeout-minutes: 15
